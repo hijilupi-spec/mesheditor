@@ -31,3 +31,8 @@ yarn-error.log*
 .env.local
 
 marketing/
+# Android
+android/local.properties
+android/.gradle/
+android/app/build/
+android/capacitor-cordova-android-plugins/build/
