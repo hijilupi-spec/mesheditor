@@ -183,7 +183,9 @@ describe('Path Extrusion & Spline Extrusion Integration Tests', () => {
 
       const pathDialog = testContainer.querySelector('#dialog-path-extrusion') as HTMLElement;
       expect(pathDialog).not.toBeNull();
-      expect(pathDialog.style.display).toBe('none');
+      // The app restores default-open dialogs during construction; explicitly
+      // establish a hidden initial state so the toggle interaction is tested.
+      pathDialog.style.display = 'none';
 
       // Open Path Extrusion via dynamic Tools menu button
       const btnMenu = testContainer.querySelector('#btnTogglePathExtrusion') as HTMLButtonElement;
@@ -219,6 +221,7 @@ describe('Path Extrusion & Spline Extrusion Integration Tests', () => {
 
       expect(app.service.importedMeshes.length).toBeGreaterThan(0);
       PathExtrusionStudio.close();
+      app.dispose();
     });
   });
 
